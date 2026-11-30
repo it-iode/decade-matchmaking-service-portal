@@ -52,19 +52,11 @@ export default function OdcTravelSupportCreate({formOptions}: Readonly<OdcTravel
         router.visit(route('otp.request'));
     };
 
-    // Submitting as a guest routes the user to the sign-in card instead of
-    // posting (the endpoint requires authentication); the button stays
-    // focusable and explains itself via aria-describedby.
-    const focusSignIn = () => {
-        const emailInput = document.getElementById('email');
-        emailInput?.scrollIntoView({block: 'center', behavior: 'smooth'});
-        emailInput?.focus({preventScroll: true});
-    };
-
     const handleFormSubmit = (e: React.FormEvent) => {
+        // Guard against implicit form submission (Enter key) while signed out;
+        // the submit button itself is disabled for guests.
         if (!isSignedIn) {
             e.preventDefault();
-            focusSignIn();
             return;
         }
         handleSubmit(e);
@@ -153,8 +145,7 @@ export default function OdcTravelSupportCreate({formOptions}: Readonly<OdcTravel
                                 type="submit"
                                 form={FORM_ID}
                                 color="firefly"
-                                disabled={form.processing}
-                                aria-disabled={!isSignedIn || form.processing}
+                                disabled={!isSignedIn || form.processing}
                                 aria-describedby="odc-submit-help"
                                 className="mt-4 w-full"
                             >
