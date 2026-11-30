@@ -47,12 +47,14 @@ class OpportunityPostRequest extends FormRequest
             'target_audience_other' => [
                 Rule::excludeIf(fn () => ! in_array(TargetAudience::OTHER->value, $this->input('target_audience', []))),
                 'string',
+                'max:255'
             ],
             'target_languages' => [$excludeIfReduced, $requiredUnlessReduced],
             'target_languages.*' => [Rule::enum(Language::class)],
             'target_languages_other' => [
                 Rule::excludeIf(fn () => ! in_array(Language::OTHER->value, $this->input('target_languages', []))),
                 'string',
+                'max:255'
             ],
             'summary' => ['required'],
             'url' => ['required', 'string', 'max:2048', 'url:http,https'],
